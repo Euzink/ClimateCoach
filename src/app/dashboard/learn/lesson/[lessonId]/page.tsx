@@ -139,14 +139,14 @@ export default function LessonPage() {
           <CardContent className="flex-grow overflow-auto pr-4">
             {!showQuiz ? (
               <ScrollArea className="h-full pr-4">
-                  <div className="space-y-4">
+                  <div className="space-y-4 prose dark:prose-invert max-w-none">
                       {lesson.content.map((paragraph, index) => (
                           <p key={index} className="text-base leading-relaxed">{paragraph}</p>
                       ))}
                   </div>
               </ScrollArea>
             ) : (
-                <div className="space-y-6">
+                <div className="space-y-6 animate-fade-in-up">
                     <h3 className="text-xl font-semibold">{`Quiz: Question ${currentQuizQuestion + 1} of ${lesson.quiz.length}`}</h3>
                     <p className="text-lg">{currentQuestion.question}</p>
                     <RadioGroup value={selectedAnswer ?? ''} onValueChange={setSelectedAnswer} disabled={isAnswerChecked}>
@@ -165,9 +165,9 @@ export default function LessonPage() {
                         ))}
                     </RadioGroup>
                     {isAnswerChecked && (
-                        <div className={`p-4 rounded-md ${isCorrect ? 'bg-green-100 dark:bg-green-900/30' : 'bg-red-100 dark:bg-red-900/30'}`}>
+                        <div className={`p-4 rounded-md animate-fade-in ${isCorrect ? 'bg-green-100 dark:bg-green-900/30' : 'bg-red-100 dark:bg-red-900/30'}`}>
                             <p className="font-bold">{isCorrect ? 'Correct!' : 'Not quite.'}</p>
-                            {!isCorrect && <p>The correct answer is: {currentQuestion.correctAnswer}</p>}
+                            <p>{currentQuestion.explanation}</p>
                         </div>
                     )}
                 </div>
@@ -217,10 +217,10 @@ export default function LessonPage() {
                     )}
                     <div
                       className={cn(
-                        "max-w-xs rounded-lg p-3 text-sm",
+                        "max-w-xs rounded-lg p-3 text-sm animate-fade-in-up",
                         message.role === "user"
                           ? "bg-primary text-primary-foreground"
-                          : "bg-card"
+                          : "bg-card border"
                       )}
                     >
                       <p>{message.content}</p>
@@ -241,7 +241,7 @@ export default function LessonPage() {
                           <Bot size={20} />
                           </AvatarFallback>
                       </Avatar>
-                      <div className="max-w-xs rounded-lg p-3 bg-card">
+                      <div className="max-w-xs rounded-lg p-3 bg-card border">
                           <div className="flex items-center gap-2 text-sm text-muted-foreground">
                               <span className="h-2 w-2 bg-muted-foreground rounded-full animate-pulse delay-0"></span>
                               <span className="h-2 w-2 bg-muted-foreground rounded-full animate-pulse delay-150"></span>

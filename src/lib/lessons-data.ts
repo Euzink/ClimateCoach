@@ -8,6 +8,7 @@ export type Lesson = {
     question: string;
     options: string[];
     correctAnswer: string;
+    explanation: string;
   }[];
 };
 
@@ -29,16 +30,19 @@ export const allLessons: Lesson[] = [
         question: 'A company releases 1 ton of methane and 1 ton of carbon dioxide. Over a 20-year period, which statement is most accurate?',
         options: ['Both gases will have trapped the same amount of heat.', 'The CO₂ will have trapped more heat.', 'The methane will have trapped over 80 times more heat than the CO₂.', 'The methane will have already dissipated completely.'],
         correctAnswer: 'The methane will have trapped over 80 times more heat than the CO₂.',
+        explanation: 'Methane is much more potent than CO₂ in the short term. Its Global Warming Potential (GWP) over 20 years is 84-86, meaning it traps that many times more heat than the same mass of CO₂.'
       },
       {
         question: 'Why is there a focus on reducing methane emissions for short-term climate goals?',
         options: ['Because it is the most abundant greenhouse gas.', 'Because it has a much longer atmospheric lifetime than CO₂.', 'Because it is easier to capture than CO₂.', 'Because its high GWP and shorter lifetime mean reductions have a rapid cooling effect.'],
         correctAnswer: 'Because its high GWP and shorter lifetime mean reductions have a rapid cooling effect.',
+        explanation: 'Since methane is powerful but short-lived (around 12 years), reducing its emissions can lower the rate of warming relatively quickly, buying time for longer-term CO₂ reduction strategies to take effect.'
       },
        {
         question: 'Sulfur hexafluoride (SF₆) is an example of a gas that...',
         options: ['...has a low GWP but is very abundant.', '...is dangerous but has no impact on the climate.', '...is thousands of times more potent than CO₂ at trapping heat.', '...is a natural part of the carbon cycle.'],
         correctAnswer: '...is thousands of times more potent than CO₂ at trapping heat.',
+        explanation: 'SF₆ is one of the most potent greenhouse gases known, with a GWP of over 23,000. This means it is extremely efficient at trapping heat in the atmosphere, making even small amounts significant.'
       },
     ],
   },
@@ -58,16 +62,19 @@ export const allLessons: Lesson[] = [
             question: 'What are "fugitive emissions"?',
             options: ['Emissions from vehicles escaping the police.', 'Leaks of natural gas during its extraction and transport.', 'The exhaust from a power plant chimney.', 'Carbon dioxide released from burning coal.'],
             correctAnswer: 'Leaks of natural gas during its extraction and transport.',
+            explanation: 'Fugitive emissions are accidental leaks from pressurized equipment. In the energy sector, this refers to methane escaping from pipes, valves, and wells before it can be burned.'
         },
         {
             question: 'What does it mean for a fuel to have a high "carbon intensity"?',
             options: ['It is very expensive.', 'It releases a large amount of CO₂ for the energy it produces.', 'It is difficult to extract from the ground.', 'It contains diamonds.'],
             correctAnswer: 'It releases a large amount of CO₂ for the energy it produces.',
+            explanation: 'Carbon intensity is a measure of CO₂ emitted per unit of energy generated. Coal is more carbon-intensive than natural gas because it releases more CO₂ for the same amount of energy.'
         },
         {
             question: 'Which of these is the best example of "embedded carbon"?',
             options: ['The CO₂ absorbed by a growing tree.', 'The exhaust from a car.', 'The emissions from a factory that manufactures wind turbine blades.', 'The methane released by a cow.'],
             correctAnswer: 'The emissions from a factory that manufactures wind turbine blades.',
+            explanation: 'Embedded carbon includes all the emissions produced during the creation of a product. This includes manufacturing the parts of a wind turbine, even though the turbine itself produces clean energy.'
         },
     ],
   },
@@ -87,16 +94,19 @@ export const allLessons: Lesson[] = [
             question: 'Besides the trees themselves, where is a huge amount of carbon stored in a forest ecosystem?',
             options: ['In the atmosphere above the forest.', 'In the forest animals.', 'In the forest soil.', 'In the water of the forest streams.'],
             correctAnswer: 'In the forest soil.',
+            explanation: 'Forest soils are incredibly rich in organic carbon, often containing two to three times more carbon than the living trees. Plowing this soil releases that stored carbon.'
         },
         {
             question: 'What is the "Albedo Effect"?',
             options: ['The ability of a plant to absorb CO₂.', 'A measure of how much sunlight a surface reflects.', 'The process of soil releasing carbon.', 'The name for a specific type of greenhouse gas.'],
             correctAnswer: 'A measure of how much sunlight a surface reflects.',
+            explanation: 'Albedo is a simple measure of reflectivity. High albedo (like snow) reflects a lot of sunlight, while low albedo (like a dark forest or asphalt) absorbs it, turning it into heat.'
         },
          {
             question: 'Why does replacing a forest with cropland usually cause net warming, even if the cropland has a higher albedo?',
             options: ['Because the crops produce more heat.', 'Because the albedo effect is a myth.', 'Because the greenhouse gas release from the lost trees and soil is a much stronger warming factor.', 'Because farming equipment is always black.'],
             correctAnswer: 'Because the greenhouse gas release from the lost trees and soil is a much stronger warming factor.',
+            explanation: 'The warming caused by the release of huge amounts of stored carbon and other greenhouse gases is far greater than the slight cooling that might result from having a more reflective land surface.'
         },
     ],
   },
@@ -116,11 +126,13 @@ export const allLessons: Lesson[] = [
         question: 'What is a major greenhouse gas released from the use of synthetic nitrogen fertilizers?',
         options: ['Methane (CH₄)', 'Carbon Dioxide (CO₂)', 'Nitrous Oxide (N₂O)', 'Sulfur Hexafluoride (SF₆)'],
         correctAnswer: 'Nitrous Oxide (N₂O)',
+        explanation: 'When excess nitrogen fertilizer is applied to soil, microbes convert it into nitrous oxide (N₂O), a greenhouse gas that is 298 times more potent at trapping heat than CO₂.'
       },
       {
         question: 'What is "enteric fermentation"?',
         options: ['A process for creating biofuels.', 'The way soil releases carbon.', 'The digestive process in cattle that produces methane.', 'A method for composting food waste.'],
         correctAnswer: 'The digestive process in cattle that produces methane.',
+        explanation: 'Enteric fermentation is the natural digestive process for ruminant animals like cows. Microbes in their stomachs break down food and produce methane as a byproduct, which is then burped out.'
       },
     ],
   },
@@ -141,11 +153,13 @@ export const allLessons: Lesson[] = [
         question: 'What is the ice-albedo feedback loop?',
         options: ['Melting ice cools the ocean, creating more ice.', 'Ice reflects sunlight, but when it melts, the darker ocean absorbs more heat, causing more melting.', 'Icebergs add so much fresh water that it stops ocean currents.', 'The weight of ice sheets causes the land to sink.'],
         correctAnswer: 'Ice reflects sunlight, but when it melts, the darker ocean absorbs more heat, causing more melting.',
+        explanation: 'This is a positive feedback loop. White ice has a high albedo (reflects heat), while dark water has a low albedo (absorbs heat). Less ice means more heat absorption, which means less ice.'
       },
       {
         question: 'A climate "tipping point" refers to:',
         options: ['The point in the year when temperatures are highest.', 'A threshold which, when crossed, can lead to large and often irreversible changes in the climate system.', 'The peak of a heatwave.', 'A political agreement to reduce emissions.'],
         correctAnswer: 'A threshold which, when crossed, can lead to large and often irreversible changes in the climate system.',
+        explanation: 'A tipping point is like the top of a hill. Once you push the ball over the edge, it rolls down on its own, and it\'s very difficult to get it back. Thawing permafrost is a potential tipping point.'
       }
     ],
   },
@@ -156,7 +170,7 @@ export const allLessons: Lesson[] = [
     description: 'How dissolved CO₂ is changing the very chemistry of our oceans.',
      content: [
       'About a quarter of the CO₂ we release into the atmosphere is absorbed by the oceans. While this slows down global warming, it creates another major problem: ocean acidification.',
-      'When CO₂ dissolves in seawater, it forms carbonic acid (H₂CO₃), which lowers the ocean\'s pH, making it more acidic. The ocean\'s pH has already dropped by 0.1 units, which represents a 30% increase in acidity.',
+      'When CO₂ dissolves in seawater, it forms carbonic acid (H₂CO₃), which lowers the ocean\'s pH, making it more acidic. The ocean\'s pH has already dropped by 0.1 units, which represents a 30% increase in acidity on the logarithmic pH scale.',
       'This increased acidity makes it harder for marine organisms like corals, clams, oysters, and some plankton to build their shells and skeletons from calcium carbonate. This process is essential for their survival and for the stability of the entire marine food web.',
       'Coral bleaching, which is often linked to warmer water, is made much worse by the added stress of acidification. This "other CO₂ problem" threatens marine ecosystems from the bottom up.'
     ],
@@ -165,11 +179,13 @@ export const allLessons: Lesson[] = [
         question: 'What is the direct chemical consequence of the ocean absorbing more CO₂?',
         options: ['The ocean becomes saltier.', 'The ocean becomes more acidic.', 'The ocean becomes less dense.', 'The ocean produces more oxygen.'],
         correctAnswer: 'The ocean becomes more acidic.',
+        explanation: 'CO₂ reacts with water (H₂O) to form carbonic acid (H₂CO₃), which releases hydrogen ions, increasing the acidity of the water and lowering its pH.'
       },
       {
         question: 'How does ocean acidification primarily affect organisms like coral and shellfish?',
         options: ['It poisons them directly.', 'It makes it harder for them to build their shells and skeletons.', 'It makes the water too warm for them to survive.', 'It reduces the amount of sunlight they receive.'],
         correctAnswer: 'It makes it harder for them to build their shells and skeletons.',
+        explanation: 'Higher acidity reduces the availability of carbonate ions, which are the essential building blocks for shells and skeletons made of calcium carbonate. This makes them weaker and slower to grow.'
       }
     ],
   },
@@ -189,11 +205,13 @@ export const allLessons: Lesson[] = [
         question: 'How does a warmer atmosphere lead to more intense rainfall?',
         options: ['It creates bigger clouds.', 'It can hold more moisture, which is then released in heavier downpours.', 'It causes the oceans to evaporate faster.', 'It weakens the jet stream.'],
         correctAnswer: 'It can hold more moisture, which is then released in heavier downpours.',
+        explanation: 'For every 1°C of warming, the atmosphere can hold about 7% more water vapor. This means that when it does rain, there is more water available to fall, leading to more intense events.'
       },
       {
         question: 'How is climate change affecting the spread of diseases like Lyme disease?',
         options: ['It makes the diseases more deadly.', 'It weakens people\'s immune systems.', 'It allows disease-carrying insects to survive in new, warmer regions.', 'It makes vaccines less effective.'],
         correctAnswer: 'It allows disease-carrying insects to survive in new, warmer regions.',
+        explanation: 'Insects like ticks and mosquitoes are limited by temperature. As winters become milder and summers longer, their habitable ranges expand, bringing the diseases they carry with them.'
       }
     ],
   },
@@ -214,11 +232,13 @@ export const allLessons: Lesson[] = [
         question: 'What is the primary "intermittency" problem with solar and wind power?',
         options: ['They are too expensive.', 'They don\'t produce power when the sun isn\'t shining or the wind isn\'t blowing.', 'They take up too much land.', 'They are difficult to manufacture.'],
         correctAnswer: 'They don\'t produce power when the sun isn\'t shining or the wind isn\'t blowing.',
+        explanation: 'Intermittency means the energy source is not available 24/7. This creates a challenge for grid operators who need to match electricity supply with demand at all times.'
       },
       {
         question: '"Pumped-hydro" and large-scale batteries are both examples of what crucial grid technology?',
         options: ['Energy generation', 'Energy transmission', 'Energy storage', 'Energy efficiency'],
         correctAnswer: 'Energy storage',
+        explanation: 'Energy storage solutions are essential for a renewable-heavy grid. They absorb excess energy when supply is high and release it when supply is low, smoothing out the intermittency of sources like solar and wind.'
       }
     ],
   },
@@ -238,11 +258,13 @@ export const allLessons: Lesson[] = [
         question: 'What is the fundamental goal of Carbon Dioxide Removal (CDR)?',
         options: ['To reduce the amount of CO₂ being emitted.', 'To actively remove existing CO₂ from the atmosphere.', 'To make industrial processes more efficient.', 'To switch from fossil fuels to renewables.'],
         correctAnswer: 'To actively remove existing CO₂ from the atmosphere.',
+        explanation: 'CDR methods are different from emission reductions. They are "negative emissions technologies" designed to lower the concentration of CO₂ already in the air.'
       },
       {
         question: 'What is the primary challenge currently facing "Direct Air Capture" (DAC) technology?',
         options: ['It is against the laws of physics.', 'It releases more CO₂ than it captures.', 'It is very expensive and requires a lot of energy.', 'There is nowhere to store the captured CO₂.'],
         correctAnswer: 'It is very expensive and requires a lot of energy.',
+        explanation: 'Because CO₂ is very dilute in the atmosphere (about 420 parts per million), capturing it requires moving huge volumes of air and using a lot of energy, which makes it costly today.'
       }
     ],
   },
@@ -262,11 +284,13 @@ export const allLessons: Lesson[] = [
         question: 'What is a primary goal of "regenerative agriculture"?',
         options: ['To maximize crop yield at all costs.', 'To use more synthetic fertilizers.', 'To build soil health and sequester carbon.', 'To replace all farms with laboratories.'],
         correctAnswer: 'To build soil health and sequester carbon.',
+        explanation: 'Regenerative agriculture uses techniques like no-till and cover crops to increase organic matter in soil, which improves water retention, reduces erosion, and actively stores carbon from the atmosphere.'
       },
       {
         question: 'How does food waste contribute to climate change?',
         options: ['It makes people hungry.', 'It represents wasted energy, water, and land, and produces methane in landfills.', 'It is expensive for supermarkets to throw away.', 'It doesn\'t contribute to climate change.'],
         correctAnswer: 'It represents wasted energy, water, and land, and produces methane in landfills.',
+        explanation: 'All the resources used to grow, process, and transport wasted food are also wasted. Then, when organic waste decomposes without oxygen in a landfill, it generates methane, a potent greenhouse gas.'
       }
     ],
   },
@@ -287,11 +311,13 @@ export const allLessons: Lesson[] = [
         question: 'In a cap-and-trade system, what does the "cap" refer to?',
         options: ['The maximum price a permit can sell for.', 'A hat worn by regulators.', 'A limit on the total amount of emissions allowed.', 'The tax rate on carbon.'],
         correctAnswer: 'A limit on the total amount of emissions allowed.',
+        explanation: 'The "cap" is a legally binding limit on total emissions from a group of polluters. This cap is gradually lowered over time to ensure emissions reductions.'
       },
       {
         question: 'What is the main advantage of a carbon tax over a cap-and-trade system?',
         options: ['It guarantees a specific level of emission cuts.', 'It provides price certainty for businesses.', 'It is more popular with polluters.', 'It creates a new market for trading.'],
         correctAnswer: 'It provides price certainty for businesses.',
+        explanation: 'With a tax, businesses know exactly how much they will have to pay for each ton of carbon they emit, making it easier to plan investments in cleaner technology.'
       },
     ],
   },
@@ -311,11 +337,13 @@ export const allLessons: Lesson[] = [
         question: 'What was a major structural difference between the Kyoto Protocol and the Paris Agreement?',
         options: ['Kyoto was voluntary, while Paris has mandatory targets.', 'Kyoto focused on developing countries, while Paris focuses on developed ones.', 'Kyoto had top-down mandatory targets for developed nations, while Paris uses bottom-up voluntary NDCs for all nations.', 'Kyoto was successful, while Paris has failed.'],
         correctAnswer: 'Kyoto had top-down mandatory targets for developed nations, while Paris uses bottom-up voluntary NDCs for all nations.',
+        explanation: 'The Paris Agreement moved away from the Kyoto model of imposing targets on a few countries. Instead, it allows every country to determine its own commitment (NDC), which led to near-universal participation.'
       },
       {
         question: 'What is a "Nationally Determined Contribution" (NDC)?',
         options: ['A country\'s mandatory emissions target set by the UN.', 'A country\'s voluntary climate action plan under the Paris Agreement.', 'The amount of money a country contributes to the Green Climate Fund.', 'A scientific report on a country\'s climate impacts.'],
         correctAnswer: 'A country\'s voluntary climate action plan under the Paris Agreement.',
+        explanation: 'NDCs are the heart of the Paris Agreement. Each country submits its own plan outlining how it will reduce its emissions and adapt to climate impacts.'
       },
     ],
   },
@@ -335,11 +363,13 @@ export const allLessons: Lesson[] = [
         question: 'What is the core idea of "climate justice"?',
         options: ['That all countries should have the exact same emissions targets.', 'That the burdens and solutions to climate change must be fair and equitable.', 'That climate change is a legal issue to be solved in court.', 'That we should prioritize economic growth over climate action.'],
         correctAnswer: 'That the burdens and solutions to climate change must be fair and equitable.',
+        explanation: 'Climate justice focuses on the ethical and political dimensions of climate change, demanding that the people least responsible for the problem are not the ones who suffer the most from it.'
       },
       {
         question: 'A "Just Transition" refers to:',
         options: ['A transition to a new political system.', 'Moving all cities to higher ground.', 'A rapid and chaotic shift to renewable energy.', 'Ensuring the shift to a green economy is fair to workers and communities.'],
         correctAnswer: 'Ensuring the shift to a green economy is fair to workers and communities.',
+        explanation: 'A Just Transition means that the move away from fossil fuels must be managed to ensure that workers in those industries (like coal miners) and their communities receive support, retraining, and new economic opportunities.'
       }
     ],
   },
@@ -360,11 +390,13 @@ export const allLessons: Lesson[] = [
         question: 'Building a large concrete sea wall is an example of what type of adaptation strategy?',
         options: ['Nature-based solution', '"Green" infrastructure', '"Grey" infrastructure', 'A hybrid approach'],
         correctAnswer: '"Grey" infrastructure',
+        explanation: '"Grey" infrastructure refers to traditional, human-built structures like sea walls, dams, and pipes, which are used to control and manage natural processes.'
       },
       {
         question: 'Which of the following is a "co-benefit" often associated with nature-based solutions?',
         options: ['They are always cheaper than grey infrastructure.', 'They require no maintenance.', 'They can also improve local biodiversity and water quality.', 'They work instantly upon implementation.'],
         correctAnswer: 'They can also improve local biodiversity and water quality.',
+        explanation: 'Unlike a concrete wall, restoring a wetland not only protects from flooding but also creates habitat for wildlife, purifies water, and provides recreational space, offering multiple benefits from one project.'
       },
     ],
   },
@@ -384,11 +416,13 @@ export const allLessons: Lesson[] = [
         question: 'How does "no-till farming" contribute to climate resilience?',
         options: ['It uses more fertilizer.', 'It helps the soil retain more moisture to better withstand drought.', 'It requires more machinery.', 'It only works for a single type of crop.'],
         correctAnswer: 'It helps the soil retain more moisture to better withstand drought.',
+        explanation: 'By not disturbing the soil, no-till farming allows a healthy soil structure and organic matter to build up, which acts like a sponge, holding water for longer periods.'
       },
       {
         question: 'Why is crop diversification considered an important adaptation strategy?',
         options: ['It makes the farm look nicer.', 'It reduces the risk of total crop failure if a single climate event affects one particular plant.', 'It guarantees higher profits every year.', 'It simplifies the farming process.'],
         correctAnswer: 'It reduces the risk of total crop failure if a single climate event affects one particular plant.',
+        explanation: 'Monocultures are very vulnerable. If a pest or drought targets that one specific crop, the entire harvest can be lost. Diversification is like not putting all your eggs in one basket.'
       },
     ],
   },
@@ -408,11 +442,13 @@ export const allLessons: Lesson[] = [
         question: 'Which of the following is the best example of community resilience?',
         options: ['Every household buying their own powerful generator.', 'A neighborhood establishing a shared cooling center and a check-in system for vulnerable residents.', 'Waiting for the government to solve all local problems.', 'Ignoring extreme weather warnings.'],
         correctAnswer: 'A neighborhood establishing a shared cooling center and a check-in system for vulnerable residents.',
+        explanation: 'Community resilience is about collective action and social infrastructure. Shared resources and support networks are more effective and equitable than individual, isolated solutions.'
       },
       {
         question: 'How does "social cohesion" contribute to climate adaptation?',
         options: ['It makes no difference.', 'It ensures everyone agrees on politics.', 'It helps communities organize and share resources effectively during and after a crisis.', 'It is only useful for planning parties.'],
         correctAnswer: 'It helps communities organize and share resources effectively during and after a crisis.',
+        explanation: 'Trust and social connections are the foundation of a community\'s ability to respond to a crisis. When people know and help their neighbors, the entire community is safer and recovers faster.'
       },
     ],
   },
