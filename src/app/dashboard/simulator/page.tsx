@@ -1,14 +1,13 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
 import { Car, Bike, Bus, Utensils, Sun, Wind, Bolt, Home, ShoppingCart, Recycle } from "lucide-react";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, LabelList } from 'recharts';
 import { cn } from '@/lib/utils';
 
-type Choice = 'commute' | 'diet' | 'energy' | 'shopping';
+type Category = 'commute' | 'diet' | 'energy' | 'shopping';
 
 const options = {
   commute: [
@@ -33,11 +32,11 @@ const options = {
   ]
 };
 
-const initialChoices = {
-  commute: 'car',
-  diet: 'high_meat',
-  energy: 'fossil',
-  shopping: 'fast_fashion'
+const initialPercentages: Record<Category, number[]> = {
+  commute: [60, 30, 10],
+  diet: [50, 30, 20],
+  energy: [80, 15, 5],
+  shopping: [70, 25, 5]
 };
 
 const CustomTooltip = ({ active, payload, label }: any) => {
@@ -45,7 +44,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
     return (
       <div className="p-2 bg-card border rounded-md shadow-lg">
         <p className="font-bold">{`${label}`}</p>
-        <p className="text-primary">{`CO₂: ${payload[0].value} kg/year`}</p>
+        <p className="text-primary">{`CO₂: ${payload[0].value.toFixed(0)} kg/year`}</p>
       </div>
     );
   }
@@ -53,69 +52,122 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 };
 
 export default function SimulatorPage() {
-  const [choices, setChoices] = useState(initialChoices);
+  const [percentages, setPercentages] = useState(initialPercentages);
 
-  const handleChoiceChange = (category: Choice, value: string) => {
-    setChoices(prev => ({ ...prev, [category]: value }));
+  const handleSliderChange = (category: Category, sliderIndex: number, newValue: number[]) => {
+    const newCategoryPercentages = [...percentages[category]];
+    const oldValue = newCategoryPercentages[sliderIndex];
+    const difference = newValue[0] - oldValue;
+
+    newCategoryPercentages[sliderIndex] = newValue[0];
+
+    // Distribute the difference among other sliders
+    const otherSlidersCount = newCategoryPercentages.length - 1;
+    let remainingDifference = difference;
+    
+    // Adjust other sliders proportionally
+    for (let i = 0; i < newCategoryPercentages.length; i++) {
+        if (i !== sliderIndex) {
+            let adjustment = -difference / otherSlidersCount;
+            newCategoryPercentages[i] += adjustment;
+        }
+    }
+    
+    // Ensure total is exactly 100 and no value is negative or over 100
+    let currentTotal = newCategoryPercentages.reduce((a, b) => a + b, 0);
+    let error = 100 - currentTotal;
+
+    // Correct rounding errors
+    newCategoryPercentages[sliderIndex] += error;
+
+    // Clamp values between 0 and 100
+    let clampedPercentages = newCategoryPercentages.map(p => Math.max(0, Math.min(100, p)));
+    let finalTotal = clampedPercentages.reduce((a, b) => a + b, 0);
+    let finalError = 100 - finalTotal;
+    clampedPercentages[sliderIndex] += finalError;
+
+    setPercentages(prev => ({
+      ...prev,
+      [category]: clampedPercentages.map(p => Math.round(p))
+    }));
   };
 
+  const categoryCO2 = useMemo(() => {
+    const result = {} as Record<Category, number>;
+    for (const catKey in options) {
+        const category = catKey as Category;
+        const categoryOptions = options[category];
+        const categoryPercentages = percentages[category];
+        
+        result[category] = categoryOptions.reduce((total, option, index) => {
+            return total + (option.co2 * (categoryPercentages[index] / 100));
+        }, 0);
+    }
+    return result;
+  }, [percentages]);
+  
   const totalCO2 = useMemo(() => {
-    return Object.values(choices).reduce((total, choiceId, index) => {
-        const category = Object.keys(options)[index] as Choice;
-        const option = options[category].find(o => o.id === choiceId);
-        return total + (option?.co2 ?? 0);
-    }, 0);
-  }, [choices]);
+    return Object.values(categoryCO2).reduce((total, co2) => total + co2, 0);
+  }, [categoryCO2]);
   
   const chartData = useMemo(() => [
-      { name: 'Commute', co2: options.commute.find(o => o.id === choices.commute)?.co2 ?? 0 },
-      { name: 'Diet', co2: options.diet.find(o => o.id === choices.diet)?.co2 ?? 0 },
-      { name: 'Energy', co2: options.energy.find(o => o.id === choices.energy)?.co2 ?? 0 },
-      { name: 'Shopping', co2: options.shopping.find(o => o.id === choices.shopping)?.co2 ?? 0 },
-  ], [choices]);
+      { name: 'Commute', co2: categoryCO2.commute },
+      { name: 'Diet', co2: categoryCO2.diet },
+      { name: 'Energy', co2: categoryCO2.energy },
+      { name: 'Shopping', co2: categoryCO2.shopping },
+  ], [categoryCO2]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in-up">
         <div>
-            <h1 className="text-3xl font-bold font-headline tracking-tight">Daily Choices Simulator</h1>
-            <p className="text-muted-foreground">See how your daily habits impact your annual carbon footprint.</p>
+            <h1 className="text-3xl font-bold font-headline tracking-tight">Lifestyle Mixer</h1>
+            <p className="text-muted-foreground">Mix and match your habits to see how they combine to affect your annual carbon footprint.</p>
         </div>
         <Card>
             <div className="grid md:grid-cols-2">
-                <CardContent className="p-6 space-y-8">
-                    <div className="grid sm:grid-cols-2 gap-8">
-                        {Object.entries(options).map(([key, categoryOptions]) => (
-                            <div key={key}>
-                                <h3 className="text-lg font-semibold font-headline mb-4 capitalize">{key}</h3>
-                                <RadioGroup value={choices[key as Choice]} onValueChange={(value) => handleChoiceChange(key as Choice, value)} className="gap-2">
-                                    {categoryOptions.map(option => (
-                                        <Label key={option.id} htmlFor={option.id} className={cn("flex items-center p-3 rounded-lg border-2 cursor-pointer transition-colors", choices[key as Choice] === option.id ? "border-primary bg-primary/10" : "hover:bg-accent/50")}>
-                                            <RadioGroupItem value={option.id} id={option.id} className="sr-only" />
-                                            <option.icon className="h-6 w-6 mr-4 text-primary" />
-                                            <div className="flex-grow">
-                                                <p className="font-semibold">{option.label}</p>
-                                                <p className="text-sm text-muted-foreground">{option.co2} kg CO₂/year</p>
-                                            </div>
-                                        </Label>
-                                    ))}
-                                </RadioGroup>
+                <CardContent className="p-6 md:p-8 space-y-10">
+                    {Object.entries(options).map(([key, categoryOptions]) => (
+                        <div key={key}>
+                            <h3 className="text-lg font-semibold font-headline mb-4 capitalize">{key}</h3>
+                            <div className="space-y-6">
+                                {categoryOptions.map((option, index) => (
+                                    <div key={option.id} className="grid grid-cols-4 items-center gap-4">
+                                        <div className="col-span-1 flex items-center gap-2 text-sm">
+                                            <option.icon className="h-5 w-5 text-primary" />
+                                            <span className="hidden sm:inline">{option.label}</span>
+                                        </div>
+                                        <div className="col-span-2">
+                                            <Slider
+                                                value={[percentages[key as Category][index]]}
+                                                onValueChange={(value) => handleSliderChange(key as Category, index, value)}
+                                                max={100}
+                                                step={1}
+                                            />
+                                        </div>
+                                        <div className="col-span-1 text-right">
+                                            <span className="font-semibold text-primary">{percentages[key as Category][index]}%</span>
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
-                        ))}
-                    </div>
+                        </div>
+                    ))}
                 </CardContent>
-                <div className="p-6 bg-card rounded-r-lg flex flex-col justify-center items-center gap-6 border-l">
+                <div className="p-6 md:p-8 bg-card rounded-r-lg flex flex-col justify-center items-center gap-6 border-l">
                      <CardHeader className="text-center">
                         <CardDescription>Your Estimated Annual Footprint</CardDescription>
-                        <CardTitle className="text-5xl font-bold text-primary">{totalCO2.toLocaleString()} kg CO₂</CardTitle>
+                        <CardTitle className="text-5xl font-bold text-primary">{totalCO2.toLocaleString(undefined, {maximumFractionDigits: 0})} kg CO₂</CardTitle>
                     </CardHeader>
                     <div className="w-full h-80">
                         <ResponsiveContainer>
-                            <BarChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                            <BarChart data={chartData} margin={{ top: 20, right: 20, left: -20, bottom: 5 }} layout="vertical">
                                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                                <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                                <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                                <XAxis type="number" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                                <YAxis type="category" dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} width={80} />
                                 <Tooltip content={<CustomTooltip />} cursor={{fill: 'hsl(var(--accent) / 0.3)'}} />
-                                <Bar dataKey="co2" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                                <Bar dataKey="co2" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]}>
+                                  <LabelList dataKey="co2" position="right" formatter={(value: number) => value.toFixed(0)} className="fill-foreground" fontSize={12} />
+                                </Bar>
                             </BarChart>
                         </ResponsiveContainer>
                     </div>
