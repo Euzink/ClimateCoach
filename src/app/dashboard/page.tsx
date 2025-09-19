@@ -192,71 +192,73 @@ export default function DashboardPage() {
           </Card>
         </div>
 
-        <Card className="lg:col-span-3">
-            <CardHeader>
-              <div className="flex items-center gap-4">
-                <Newspaper className="w-8 h-8 text-primary" />
-                <div>
-                  <CardTitle className="font-headline">Recent Climate News</CardTitle>
-                  <CardDescription>The latest headlines from around the world.</CardDescription>
+        <Dialog>
+          <Card className="lg:col-span-3">
+              <CardHeader>
+                <div className="flex items-center gap-4">
+                  <Newspaper className="w-8 h-8 text-primary" />
+                  <div>
+                    <CardTitle className="font-headline">Recent Climate News</CardTitle>
+                    <CardDescription>The latest headlines from around the world.</CardDescription>
+                  </div>
                 </div>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-4">
-                {initialNews.map((item, index) => (
-                   <li key={index} onClick={() => handleNewsClick(item)}>
-                     <DialogTrigger asChild>
-                        <div className="group block rounded-lg border p-4 transition-colors hover:bg-accent/50 hover:border-primary/50 cursor-pointer">
-                          <p className="font-semibold group-hover:text-primary">{item.title}</p>
-                          <p className="text-sm text-muted-foreground">{item.source} &middot; {item.date}</p>
-                        </div>
-                     </DialogTrigger>
-                   </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-      </div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-4">
+                  {initialNews.map((item, index) => (
+                    <DialogTrigger key={index} asChild>
+                      <li onClick={() => handleNewsClick(item)}>
+                          <div className="group block rounded-lg border p-4 transition-colors hover:bg-accent/50 hover:border-primary/50 cursor-pointer">
+                            <p className="font-semibold group-hover:text-primary">{item.title}</p>
+                            <p className="text-sm text-muted-foreground">{item.source} &middot; {item.date}</p>
+                          </div>
+                      </li>
+                    </DialogTrigger>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
 
-       <Dialog open={!!selectedNews} onOpenChange={(isOpen) => !isOpen && setSelectedNews(null)}>
-        <DialogContent className="sm:max-w-2xl">
-          <DialogHeader>
-            <DialogTitle className="font-headline text-2xl">{selectedNews?.title}</DialogTitle>
-            <DialogDescription>
-              {selectedNews?.source} &middot; {selectedNews?.date}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="py-4 space-y-6 max-h-[60vh] overflow-y-auto pr-4">
-            {isSummaryLoading ? (
-               <div className="flex items-center justify-center h-40">
-                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
-               </div>
-            ) : (
-              <>
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Summary</h3>
-                  <p className="text-muted-foreground">{selectedNews?.summary?.summary}</p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Key Points</h3>
-                  <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
-                    {selectedNews?.summary?.keyPoints.map((point, i) => <li key={i}>{point}</li>)}
-                  </ul>
-                </div>
-              </>
-            )}
-          </div>
-          <DialogFooter>
-             <Button variant="outline" asChild>
-                <a href={selectedNews?.link} target="_blank" rel="noopener noreferrer">
-                  Read Full Article <ExternalLink className="ml-2" />
-                </a>
-              </Button>
-            <Button onClick={() => setSelectedNews(null)}>Close</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+            <DialogContent className="sm:max-w-2xl">
+              <DialogHeader>
+                <DialogTitle className="font-headline text-2xl">{selectedNews?.title}</DialogTitle>
+                <DialogDescription>
+                  {selectedNews?.source} &middot; {selectedNews?.date}
+                </DialogDescription>
+              </DialogHeader>
+              <div className="py-4 space-y-6 max-h-[60vh] overflow-y-auto pr-4">
+                {isSummaryLoading ? (
+                  <div className="flex items-center justify-center h-40">
+                      <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                  </div>
+                ) : (
+                  <>
+                    <div>
+                      <h3 className="font-semibold text-lg mb-2">Summary</h3>
+                      <p className="text-muted-foreground">{selectedNews?.summary?.summary}</p>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-lg mb-2">Key Points</h3>
+                      <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
+                        {selectedNews?.summary?.keyPoints.map((point, i) => <li key={i}>{point}</li>)}
+                      </ul>
+                    </div>
+                  </>
+                )}
+              </div>
+              <DialogFooter>
+                <Button variant="outline" asChild>
+                    <a href={selectedNews?.link} target="_blank" rel="noopener noreferrer">
+                      Read Full Article <ExternalLink className="ml-2" />
+                    </a>
+                  </Button>
+                <DialogClose asChild>
+                  <Button>Close</Button>
+                </DialogClose>
+              </DialogFooter>
+            </DialogContent>
+        </Dialog>
+      </div>
     </>
   )
 }
