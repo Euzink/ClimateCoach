@@ -4,11 +4,11 @@ import { useState, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { Car, Bike, Bus, Utensils, Sun, Wind, Bolt } from "lucide-react";
+import { Car, Bike, Bus, Utensils, Sun, Wind, Bolt, Home, ShoppingCart, Recycle } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 import { cn } from '@/lib/utils';
 
-type Choice = 'commute' | 'diet' | 'energy';
+type Choice = 'commute' | 'diet' | 'energy' | 'shopping';
 
 const options = {
   commute: [
@@ -26,12 +26,18 @@ const options = {
     { id: 'mixed', label: 'Mixed Renewables', icon: Wind, co2: 1000 },
     { id: 'full_renewable', label: '100% Renewable', icon: Sun, co2: 200 },
   ],
+  shopping: [
+    { id: 'fast_fashion', label: 'Typical Consumer', icon: ShoppingCart, co2: 1200 },
+    { id: 'conscious_consumer', label: 'Conscious Consumer', icon: Recycle, co2: 600 },
+    { id: 'minimalist', label: 'Minimalist / Second-hand', icon: Home, co2: 200 },
+  ]
 };
 
 const initialChoices = {
   commute: 'car',
   diet: 'high_meat',
   energy: 'fossil',
+  shopping: 'fast_fashion'
 };
 
 const CustomTooltip = ({ active, payload, label }: any) => {
@@ -54,16 +60,18 @@ export default function SimulatorPage() {
   };
 
   const totalCO2 = useMemo(() => {
-    const commuteCO2 = options.commute.find(o => o.id === choices.commute)?.co2 ?? 0;
-    const dietCO2 = options.diet.find(o => o.id === choices.diet)?.co2 ?? 0;
-    const energyCO2 = options.energy.find(o => o.id === choices.energy)?.co2 ?? 0;
-    return commuteCO2 + dietCO2 + energyCO2;
+    return Object.values(choices).reduce((total, choiceId, index) => {
+        const category = Object.keys(options)[index] as Choice;
+        const option = options[category].find(o => o.id === choiceId);
+        return total + (option?.co2 ?? 0);
+    }, 0);
   }, [choices]);
   
   const chartData = useMemo(() => [
       { name: 'Commute', co2: options.commute.find(o => o.id === choices.commute)?.co2 ?? 0 },
       { name: 'Diet', co2: options.diet.find(o => o.id === choices.diet)?.co2 ?? 0 },
       { name: 'Energy', co2: options.energy.find(o => o.id === choices.energy)?.co2 ?? 0 },
+      { name: 'Shopping', co2: options.shopping.find(o => o.id === choices.shopping)?.co2 ?? 0 },
   ], [choices]);
 
   return (
@@ -75,23 +83,25 @@ export default function SimulatorPage() {
         <Card>
             <div className="grid md:grid-cols-2">
                 <CardContent className="p-6 space-y-8">
-                    {Object.entries(options).map(([key, categoryOptions]) => (
-                        <div key={key}>
-                            <h3 className="text-lg font-semibold font-headline mb-4 capitalize">{key}</h3>
-                            <RadioGroup value={choices[key as Choice]} onValueChange={(value) => handleChoiceChange(key as Choice, value)}>
-                                {categoryOptions.map(option => (
-                                    <Label key={option.id} htmlFor={option.id} className={cn("flex items-center p-3 rounded-lg border-2 cursor-pointer transition-colors", choices[key as Choice] === option.id ? "border-primary bg-primary/10" : "hover:bg-accent/50")}>
-                                        <RadioGroupItem value={option.id} id={option.id} className="sr-only" />
-                                        <option.icon className="h-6 w-6 mr-4 text-primary" />
-                                        <div className="flex-grow">
-                                            <p className="font-semibold">{option.label}</p>
-                                            <p className="text-sm text-muted-foreground">{option.co2} kg CO₂/year</p>
-                                        </div>
-                                    </Label>
-                                ))}
-                            </RadioGroup>
-                        </div>
-                    ))}
+                    <div className="grid sm:grid-cols-2 gap-8">
+                        {Object.entries(options).map(([key, categoryOptions]) => (
+                            <div key={key}>
+                                <h3 className="text-lg font-semibold font-headline mb-4 capitalize">{key}</h3>
+                                <RadioGroup value={choices[key as Choice]} onValueChange={(value) => handleChoiceChange(key as Choice, value)} className="gap-2">
+                                    {categoryOptions.map(option => (
+                                        <Label key={option.id} htmlFor={option.id} className={cn("flex items-center p-3 rounded-lg border-2 cursor-pointer transition-colors", choices[key as Choice] === option.id ? "border-primary bg-primary/10" : "hover:bg-accent/50")}>
+                                            <RadioGroupItem value={option.id} id={option.id} className="sr-only" />
+                                            <option.icon className="h-6 w-6 mr-4 text-primary" />
+                                            <div className="flex-grow">
+                                                <p className="font-semibold">{option.label}</p>
+                                                <p className="text-sm text-muted-foreground">{option.co2} kg CO₂/year</p>
+                                            </div>
+                                        </Label>
+                                    ))}
+                                </RadioGroup>
+                            </div>
+                        ))}
+                    </div>
                 </CardContent>
                 <div className="p-6 bg-card rounded-r-lg flex flex-col justify-center items-center gap-6 border-l">
                      <CardHeader className="text-center">
@@ -109,7 +119,7 @@ export default function SimulatorPage() {
                             </BarChart>
                         </ResponsiveContainer>
                     </div>
-                    <p className="text-xs text-muted-foreground text-center max-w-sm">Estimates are based on average US data and are for educational purposes. Sources: EPA, Our World in Data.</p>
+                    <p className="text-xs text-muted-foreground text-center max-w-sm">Estimates are based on average US & European data and are for educational purposes. Sources: EPA, EEA, Our World in Data.</p>
                 </div>
             </div>
         </Card>

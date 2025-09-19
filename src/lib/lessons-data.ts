@@ -198,6 +198,104 @@ export const allLessons: Lesson[] = [
       }
     ],
   },
+  // Module 4: Climate Policy & Economics
+  {
+    id: 'policy-1',
+    module: 'Climate Policy & Economics',
+    title: 'Carbon Pricing: Taxes vs. Cap-and-Trade',
+    description: 'Understanding the two major market-based mechanisms for reducing emissions.',
+    content: [
+      'Carbon pricing is an economic tool designed to make polluters pay for their CO₂ emissions. The goal is to create a financial incentive to reduce pollution. There are two main approaches: a carbon tax and a cap-and-trade system.',
+      'A Carbon Tax is straightforward: the government sets a direct price (a tax) per ton of CO₂ emitted. This gives companies certainty about the price of polluting, but not the level of emissions reductions that will be achieved.',
+      'A Cap-and-Trade system is different. The government sets a firm limit, or "cap," on the total amount of emissions allowed in a sector. It then issues permits (allowances) for those emissions. Companies can "trade" these permits. If a company pollutes less than its allowance, it can sell the extra permits to a company that polluted more. This gives certainty about the amount of emission reductions, but not the price.',
+      'The debate over which is "better" is complex. Taxes are simpler to administer, while cap-and-trade systems guarantee a specific emissions outcome and can foster a market for innovation. Both have been implemented in different parts of the world with varying degrees of success.'
+    ],
+    quiz: [
+      {
+        question: 'In a cap-and-trade system, what does the "cap" refer to?',
+        options: ['The maximum price a permit can sell for.', 'A hat worn by regulators.', 'A limit on the total amount of emissions allowed.', 'The tax rate on carbon.'],
+        correctAnswer: 'A limit on the total amount of emissions allowed.',
+      },
+      {
+        question: 'What is the main advantage of a carbon tax over a cap-and-trade system?',
+        options: ['It guarantees a specific level of emission cuts.', 'It provides price certainty for businesses.', 'It is more popular with polluters.', 'It creates a new market for trading.'],
+        correctAnswer: 'It provides price certainty for businesses.',
+      },
+    ],
+  },
+  {
+    id: 'policy-2',
+    module: 'Climate Policy & Economics',
+    title: 'The Role of International Agreements',
+    description: 'From Kyoto to Paris: The evolution of global climate cooperation.',
+    content: [
+      'Climate change is a global problem, requiring international cooperation. The first major step was the 1997 Kyoto Protocol, which set binding emissions reduction targets for developed countries. However, it was hampered by the fact that the USA never ratified it and major emerging economies like China and India had no binding targets.',
+      'The 2015 Paris Agreement represented a paradigm shift. Instead of top-down targets, it uses a bottom-up approach. Each country sets its own voluntary targets, known as Nationally Determined Contributions (NDCs).',
+      'The core goal of the Paris Agreement is to limit global warming to well below 2°C, and preferably to 1.5°C, compared to pre-industrial levels. The agreement includes a "ratchet mechanism," where countries are expected to submit progressively more ambitious NDCs every five years.',
+      'While the Paris Agreement was a landmark for global participation, its reliance on voluntary commitments means its success depends entirely on the political will of individual nations to follow through and increase their ambitions over time.'
+    ],
+    quiz: [
+      {
+        question: 'What was a major structural difference between the Kyoto Protocol and the Paris Agreement?',
+        options: ['Kyoto was voluntary, while Paris has mandatory targets.', 'Kyoto focused on developing countries, while Paris focuses on developed ones.', 'Kyoto had top-down mandatory targets for developed nations, while Paris uses bottom-up voluntary NDCs for all nations.', 'Kyoto was successful, while Paris has failed.'],
+        correctAnswer: 'Kyoto had top-down mandatory targets for developed nations, while Paris uses bottom-up voluntary NDCs for all nations.',
+      },
+      {
+        question: 'What is a "Nationally Determined Contribution" (NDC)?',
+        options: ['A country\'s mandatory emissions target set by the UN.', 'A country\'s voluntary climate action plan under the Paris Agreement.', 'The amount of money a country contributes to the Green Climate Fund.', 'A scientific report on a country\'s climate impacts.'],
+        correctAnswer: 'A country\'s voluntary climate action plan under the Paris Agreement.',
+      },
+    ],
+  },
+  // Module 5: Climate Adaptation Strategies
+  {
+    id: 'adaptation-1',
+    module: 'Climate Adaptation Strategies',
+    title: 'Engineered vs. Nature-Based Resilience',
+    description: 'Comparing "grey" infrastructure and "green" solutions for climate adaptation.',
+    content: [
+      'Climate adaptation involves adjusting to the current and future effects of climate change. There are two broad categories of solutions: "grey" engineered solutions and "green" nature-based solutions.',
+      '"Grey" infrastructure refers to traditional, human-engineered projects. Think of concrete sea walls to protect against storm surges, larger drainage pipes for heavier rainfall, or air conditioning systems for heatwaves. These are often effective for a specific, predictable problem but can be expensive and inflexible.',
+      '"Green" or nature-based solutions leverage the power of ecosystems. For example, instead of a sea wall, restoring coastal mangrove forests and wetlands can dissipate storm energy and absorb water. Instead of bigger pipes, creating urban green spaces and "sponge parks" can absorb and filter stormwater naturally.',
+      'Often, the best approach is a hybrid one, combining green and grey infrastructure. Nature-based solutions can provide co-benefits like improved biodiversity, air quality, and recreation, but may not be sufficient in all cases. The challenge is to integrate ecological thinking into urban and coastal planning.'
+    ],
+    quiz: [
+      {
+        question: 'Building a large concrete sea wall is an example of what type of adaptation strategy?',
+        options: ['Nature-based solution', '"Green" infrastructure', '"Grey" infrastructure', 'A hybrid approach'],
+        correctAnswer: '"Grey" infrastructure',
+      },
+      {
+        question: 'Which of the following is a "co-benefit" often associated with nature-based solutions?',
+        options: ['They are always cheaper than grey infrastructure.', 'They require no maintenance.', 'They can also improve local biodiversity and water quality.', 'They work instantly upon implementation.'],
+        correctAnswer: 'They can also improve local biodiversity and water quality.',
+      },
+    ],
+  },
+  {
+    id: 'adaptation-2',
+    module: 'Climate Adaptation Strategies',
+    title: 'Climate-Resilient Agriculture',
+    description: 'How farming is changing to cope with a more extreme and unpredictable climate.',
+    content: [
+      'Agriculture is extremely vulnerable to climate change, facing challenges from droughts, floods, heat stress, and shifting growing seasons. Climate-resilient agriculture aims to adapt farming systems to these new realities.',
+      'One key strategy is improving soil health. Practices like no-till farming (not plowing the soil), planting cover crops, and agroforestry (integrating trees with crops) help soil retain more water, making it more resistant to drought. Healthy soil is also more resilient to erosion during heavy rainfall.',
+      'Crop diversification is another vital tool. Instead of relying on a single monoculture crop, farmers can plant a variety of crops, including more drought-tolerant or heat-resistant traditional varieties. This spreads risk; if one crop fails due to a specific climate event, others may survive.',
+      'Advanced weather forecasting and early warning systems also play a role, allowing farmers to make better decisions about planting, harvesting, and irrigation. It\'s about combining modern technology with traditional, sustainable farming wisdom.'
+    ],
+    quiz: [
+      {
+        question: 'How does "no-till farming" contribute to climate resilience?',
+        options: ['It uses more fertilizer.', 'It helps the soil retain more moisture to better withstand drought.', 'It requires more machinery.', 'It only works for a single type of crop.'],
+        correctAnswer: 'It helps the soil retain more moisture to better withstand drought.',
+      },
+      {
+        question: 'Why is crop diversification considered an important adaptation strategy?',
+        options: ['It makes the farm look nicer.', 'It reduces the risk of total crop failure if a single climate event affects one particular plant.', 'It guarantees higher profits every year.', 'It simplifies the farming process.'],
+        correctAnswer: 'It reduces the risk of total crop failure if a single climate event affects one particular plant.',
+      },
+    ],
+  },
 ];
 
 export const lessonsByModule = allLessons.reduce((acc, lesson) => {

@@ -52,7 +52,7 @@ export default function CommunityPage() {
         )}
         <div className="absolute inset-0 bg-black/50 flex flex-col justify-end p-6">
           <h1 className="text-4xl font-bold font-headline text-white">Community Dashboard</h1>
-          <p className="text-white/80">Ms. Frizzle's 6th Grade Science Class</p>
+          <p className="text-white/80">Track your group's collective progress.</p>
         </div>
       </div>
       
