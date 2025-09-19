@@ -53,11 +53,11 @@ export default function DashboardLayout({
 
   return (
     <SidebarProvider>
-      <Sidebar>
+      <Sidebar variant="inset" collapsible="icon">
         <SidebarHeader>
-          <Link href="/dashboard" className="flex items-center gap-2">
+          <Link href="/dashboard" className="flex items-center gap-3">
             <Logo className="h-8 w-8 text-primary" />
-            <span className="text-xl font-bold font-headline text-foreground">
+            <span className="text-2xl font-bold font-headline text-sidebar-foreground">
               ClimateCoach
             </span>
           </Link>
@@ -102,19 +102,24 @@ export default function DashboardLayout({
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-16 items-center justify-between border-b bg-background/50 backdrop-blur-sm px-4 sm:px-6 sticky top-0 z-10 md:justify-end">
+        <header className="flex h-16 items-center justify-between border-b bg-background/80 backdrop-blur-sm px-4 sm:px-6 sticky top-0 z-10 md:justify-end">
           <SidebarTrigger className="md:hidden" />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-9 w-9 rounded-full">
-                <Avatar>
-                  <AvatarImage src="https://picsum.photos/seed/avatar/40/40" />
+              <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+                <Avatar className="h-10 w-10">
+                  <AvatarImage src="https://picsum.photos/seed/avatar/80/80" />
                   <AvatarFallback>U</AvatarFallback>
                 </Avatar>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuLabel className="font-normal">
+                <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-medium leading-none">Guest User</p>
+                    <p className="text-xs leading-none text-muted-foreground">guest@example.com</p>
+                </div>
+              </DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem>Profile</DropdownMenuItem>
               <DropdownMenuItem>Billing</DropdownMenuItem>
