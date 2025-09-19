@@ -1,7 +1,28 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Book, Activity, Leaf } from "lucide-react";
+import { ArrowRight, Book, Activity, Leaf, Newspaper } from "lucide-react";
 import Link from "next/link";
+
+const recentNews = [
+  {
+    title: "Global Carbon Emissions Reach New High in 2023",
+    source: "International Energy Agency",
+    date: "3 days ago",
+    link: "#",
+  },
+  {
+    title: "Breakthrough in Fusion Energy Offers Hope for Clean Power",
+    source: "Science Journal",
+    date: "1 week ago",
+    link: "#",
+  },
+  {
+    title: "Amazon Rainforest Nearing a Critical Tipping Point, Study Warns",
+    source: "Nature Climate Change",
+    date: "2 weeks ago",
+    link: "#",
+  },
+];
 
 export default function DashboardPage() {
   return (
@@ -96,6 +117,30 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
+
+       <Card className="lg:col-span-3">
+          <CardHeader>
+            <div className="flex items-center gap-4">
+              <Newspaper className="w-8 h-8 text-primary" />
+              <div>
+                <CardTitle className="font-headline">Recent Climate News</CardTitle>
+                <CardDescription>The latest headlines from around the world.</CardDescription>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-4">
+              {recentNews.map((item, index) => (
+                <li key={index}>
+                  <a href={item.link} target="_blank" rel="noopener noreferrer" className="group block rounded-lg border p-4 transition-colors hover:bg-accent/50 hover:border-primary/50">
+                    <p className="font-semibold group-hover:text-primary">{item.title}</p>
+                    <p className="text-sm text-muted-foreground">{item.source} &middot; {item.date}</p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
     </div>
   )
 }
