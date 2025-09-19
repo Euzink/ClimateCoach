@@ -1,3 +1,17 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-forest",
+      "description": "A lush, green forest with sunlight filtering through the trees, representing a healthy planet.",
+      "imageUrl": "https://picsum.photos/seed/climate1/1200/800",
+      "imageHint": "healthy forest"
+    },
+    {
+      "id": "community-banner",
+      "description": "A diverse group of people working together on a community garden project.",
+      "imageUrl": "https://picsum.photos/seed/climate2/1200/400",
+      "imageHint": "community garden"
+    }
+  ]
 }
