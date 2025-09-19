@@ -22,6 +22,7 @@ import {
   Users,
   Settings,
   LifeBuoy,
+  Bot,
 } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -39,6 +40,7 @@ const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Overview" },
   { href: "/dashboard/learn", icon: BookOpenCheck, label: "Learning Path" },
   { href: "/dashboard/simulator", icon: Blend, label: "Simulator" },
+  { href: "/dashboard/tutor", icon: Bot, label: "AI Tutor" },
   { href: "/dashboard/community", icon: Users, label: "Community" },
 ];
 
