@@ -22,6 +22,7 @@ import {
   Users,
   LifeBuoy,
   Bot,
+  MapPin,
 } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -40,6 +41,7 @@ const navItems = [
   { href: "/dashboard/learn", icon: BookOpenCheck, label: "Learning Path" },
   { href: "/dashboard/simulator", icon: Blend, label: "Simulator" },
   { href: "/dashboard/tutor", icon: Bot, label: "AI Tutor" },
+  { href: "/dashboard/city", icon: MapPin, label: "Your City" },
   { href: "/dashboard/community", icon: Users, label: "Community" },
 ];
 
@@ -114,7 +116,6 @@ export default function DashboardLayout({
               <DropdownMenuSeparator />
               <DropdownMenuItem>Profile</DropdownMenuItem>
               <DropdownMenuItem>Billing</DropdownMenuItem>
-              <DropdownMenuItem>Settings</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem>Log out</DropdownMenuItem>
             </DropdownMenuContent>
@@ -125,5 +126,3 @@ export default function DashboardLayout({
     </SidebarProvider>
   );
 }
-
-    
