@@ -19,7 +19,7 @@ export default function Home() {
           backgroundSize: '20px 20px'
         }}
       />
-      <header className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <header className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between animate-fade-in">
         <Link href="/" className="flex items-center gap-3">
           <Logo className="h-8 w-8 text-primary" />
           <span className="text-2xl font-bold font-headline text-foreground">
@@ -36,7 +36,7 @@ export default function Home() {
       <main className="flex-grow relative z-10">
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
+            <div className="space-y-6 animate-fade-in-up">
               <h1 className="text-4xl md:text-6xl font-headline text-foreground tracking-tight">
                 One daily choice. <span className="text-primary">A year of change.</span>
               </h1>
@@ -49,7 +49,7 @@ export default function Home() {
                 </Link>
               </Button>
             </div>
-            <div className="relative h-80 w-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-card">
+            <div className="relative h-80 w-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-card animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
               {heroImage && (
                 <Image
                   src={heroImage.imageUrl}
@@ -68,7 +68,7 @@ export default function Home() {
 
         <section className="bg-secondary/50 dark:bg-card/20 py-16 md:py-24">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
+            <div className="text-center mb-12 animate-fade-in-up">
               <h2 className="text-3xl md:text-4xl font-headline text-foreground">
                 How It Works
               </h2>
@@ -82,7 +82,7 @@ export default function Home() {
                 { icon: Blend, title: 'Interactive Simulators', description: 'See the real-world impact of your daily choices on your carbon footprint.' },
                 { icon: Target, title: 'Personalized Path', description: 'Receive custom-tailored lessons and challenges based on your progress and interests.' }
               ].map((item, index) => (
-                <Card key={index} className="text-center bg-card/80 backdrop-blur-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                <Card key={index} className="text-center bg-card/80 backdrop-blur-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 animate-fade-in-up" style={{ animationDelay: `${0.2 + index * 0.1}s` }}>
                   <CardHeader>
                     <div className="mx-auto bg-primary/10 text-primary rounded-full p-4 w-fit ring-8 ring-primary/5">
                       <item.icon className="h-8 w-8" />
@@ -113,3 +113,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

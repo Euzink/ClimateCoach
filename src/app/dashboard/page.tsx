@@ -101,13 +101,12 @@ export default function DashboardPage() {
 
   return (
     <>
-      <div className="space-y-8">
-        <div>
+      <div className="space-y-8 animate-fade-in-up">
           <h1 className="text-3xl font-bold font-headline tracking-tight">Welcome Back!</h1>
           <p className="text-muted-foreground">Here's a summary of your climate action journey.</p>
         </div>
         
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 animate-fade-in-up" style={{animationDelay: "0.2s"}}>
           <Card className="flex flex-col">
             <CardHeader>
               <div className="flex items-center gap-4">
@@ -194,7 +193,7 @@ export default function DashboardPage() {
         </div>
 
         <Dialog>
-          <Card className="lg:col-span-3">
+          <Card className="lg:col-span-3 animate-fade-in-up" style={{animationDelay: "0.4s"}}>
               <CardHeader>
                 <div className="flex items-center gap-4">
                   <Newspaper className="w-8 h-8 text-primary" />
@@ -259,7 +258,8 @@ export default function DashboardPage() {
               </DialogFooter>
             </DialogContent>
         </Dialog>
-      </div>
     </>
   )
 }
+
+    
