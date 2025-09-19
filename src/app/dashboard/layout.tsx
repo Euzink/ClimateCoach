@@ -20,7 +20,6 @@ import {
   BookOpenCheck,
   Blend,
   Users,
-  Settings,
   LifeBuoy,
   Bot,
 } from "lucide-react";
@@ -55,7 +54,7 @@ export default function DashboardLayout({
     <SidebarProvider>
       <Sidebar variant="inset" collapsible="icon">
         <SidebarHeader>
-          <Link href="/dashboard" className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3">
             <Logo className="h-8 w-8 text-primary" />
             <span className="text-2xl font-bold font-headline text-sidebar-foreground">
               ClimateCoach
@@ -82,14 +81,6 @@ export default function DashboardLayout({
         </SidebarContent>
         <SidebarFooter>
           <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip={{children: "Settings"}}>
-                <Link href="#">
-                  <Settings />
-                  <span>Settings</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton asChild tooltip={{children: "Support"}}>
                 <Link href="#">
