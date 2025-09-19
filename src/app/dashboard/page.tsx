@@ -7,20 +7,20 @@ const recentNews = [
   {
     title: "Global Carbon Emissions Reach New High in 2023",
     source: "International Energy Agency",
-    date: "3 days ago",
-    link: "#",
+    date: "March 2024",
+    link: "https://www.iea.org/news/global-co2-emissions-increased-by-410-million-tonnes-in-2023-to-reach-a-new-record-high",
   },
   {
     title: "Breakthrough in Fusion Energy Offers Hope for Clean Power",
     source: "Science Journal",
-    date: "1 week ago",
-    link: "#",
+    date: "December 2023",
+    link: "https://www.science.org/content/article/fusion-breakthrough-year-later-where-does-it-stand",
   },
   {
     title: "Amazon Rainforest Nearing a Critical Tipping Point, Study Warns",
     source: "Nature Climate Change",
-    date: "2 weeks ago",
-    link: "#",
+    date: "February 2024",
+    link: "https://www.nature.com/articles/s41558-023-01911-3",
   },
 ];
 
