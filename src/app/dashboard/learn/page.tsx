@@ -1,162 +1,84 @@
 "use client";
 
-import { useState, useRef, useEffect, type FormEvent } from "react";
-import { answerClimateQuestion } from "@/ai/flows/answer-climate-questions";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Send, Bot, User } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { useToast } from "@/hooks/use-toast";
+import * as React from 'react';
+import Link from 'next/link';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { CheckCircle, Lock, ArrowRight } from 'lucide-react';
+import { lessonsByModule } from '@/lib/lessons-data';
+import { Progress } from '@/components/ui/progress';
 
-interface Message {
-  id: string;
-  role: "user" | "assistant";
-  content: string;
-}
+export default function LearningPathPage() {
+  // Mock user progress. In a real app, this would come from a database.
+  const userProgress = {
+    completedLessons: ['causes-1', 'causes-2', 'impacts-1'],
+  };
 
-export default function LearnPage() {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: "1",
-      role: "assistant",
-      content:
-        "Hello! I'm your ClimateCoach. Ask me anything about climate change, or we can start a new lesson.",
-    },
-  ]);
-  const [inputValue, setInputValue] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const modules = Object.keys(lessonsByModule);
 
-  useEffect(() => {
-    if (scrollAreaRef.current) {
-      scrollAreaRef.current.scrollTo({
-        top: scrollAreaRef.current.scrollHeight,
-        behavior: "smooth",
-      });
-    }
-  }, [messages]);
-
-  const handleSendMessage = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!inputValue.trim() || isLoading) return;
-
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      role: "user",
-      content: inputValue,
-    };
-    setMessages((prev) => [...prev, userMessage]);
-    setInputValue("");
-    setIsLoading(true);
-
-    try {
-      const result = await answerClimateQuestion({ question: inputValue });
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: result.answer,
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
-    } catch (error) {
-      console.error("AI Error:", error);
-      toast({
-        variant: "destructive",
-        title: "Oh no! Something went wrong.",
-        description: "There was a problem communicating with the AI. Please try again.",
-      });
-      // remove the user message if the API call fails
-      setMessages((prev) => prev.slice(0, -1));
-    } finally {
-      setIsLoading(false);
-    }
+  const getModuleProgress = (moduleId: string) => {
+    const moduleLessons = lessonsByModule[moduleId as keyof typeof lessonsByModule];
+    const completedInModule = moduleLessons.filter(lesson => userProgress.completedLessons.includes(lesson.id));
+    return (completedInModule.length / moduleLessons.length) * 100;
   };
 
   return (
-    <div className="h-[calc(100vh-10rem)]">
-      <Card className="h-full flex flex-col">
-        <CardHeader>
-          <CardTitle className="font-headline flex items-center gap-2">
-            <Bot /> AI Tutor
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="flex-grow overflow-hidden">
-          <ScrollArea className="h-full pr-4" ref={scrollAreaRef}>
-            <div className="space-y-6">
-              {messages.map((message) => (
-                <div
-                  key={message.id}
-                  className={cn(
-                    "flex items-start gap-3",
-                    message.role === "user" ? "justify-end" : ""
-                  )}
-                >
-                  {message.role === "assistant" && (
-                    <Avatar className="w-8 h-8">
-                      <AvatarFallback className="bg-primary text-primary-foreground">
-                        <Bot size={20} />
-                      </AvatarFallback>
-                    </Avatar>
-                  )}
-                  <div
-                    className={cn(
-                      "max-w-md rounded-lg p-3 text-sm",
-                      message.role === "user"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-card"
-                    )}
-                  >
-                    <p>{message.content}</p>
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold font-headline tracking-tight">Your Learning Path</h1>
+        <p className="text-muted-foreground">Explore the modules to learn about climate change.</p>
+      </div>
+
+      <div className="space-y-12">
+        {modules.map((moduleId, index) => {
+          const moduleLessons = lessonsByModule[moduleId as keyof typeof lessonsByModule];
+          const isUnlocked = index === 0 || getModuleProgress(modules[index - 1]) === 100;
+          const progress = getModuleProgress(moduleId);
+
+          return (
+            <Card key={moduleId} className={!isUnlocked ? 'bg-card/50' : ''}>
+              <CardHeader>
+                <div className="flex justify-between items-start">
+                  <div>
+                    <CardTitle className="font-headline text-2xl flex items-center gap-2">
+                       {moduleLessons[0].module}
+                       {!isUnlocked && <Lock className="h-5 w-5 text-muted-foreground" />}
+                    </CardTitle>
+                    <CardDescription>
+                      {progress === 100 ? 'Module completed!' : `${Math.round(progress)}% complete`}
+                    </CardDescription>
                   </div>
-                  {message.role === "user" && (
-                    <Avatar className="w-8 h-8">
-                      <AvatarFallback>
-                        <User size={20} />
-                      </AvatarFallback>
-                    </Avatar>
-                  )}
+                   <Button asChild variant="ghost" disabled={!isUnlocked}>
+                        <Link href={`/dashboard/learn/lesson/${moduleLessons[0].id}`}>
+                            {progress > 0 && progress < 100 ? 'Continue' : 'Start Module'}
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                    </Button>
                 </div>
-              ))}
-              {isLoading && (
-                 <div className="flex items-start gap-3">
-                    <Avatar className="w-8 h-8">
-                        <AvatarFallback className="bg-primary text-primary-foreground">
-                        <Bot size={20} />
-                        </AvatarFallback>
-                    </Avatar>
-                    <div className="max-w-md rounded-lg p-3 bg-card">
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <span className="h-2 w-2 bg-muted-foreground rounded-full animate-pulse delay-0"></span>
-                            <span className="h-2 w-2 bg-muted-foreground rounded-full animate-pulse delay-150"></span>
-                            <span className="h-2 w-2 bg-muted-foreground rounded-full animate-pulse delay-300"></span>
+                 <Progress value={progress} className="w-full mt-2" />
+              </CardHeader>
+              <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {moduleLessons.map((lesson) => {
+                  const isCompleted = userProgress.completedLessons.includes(lesson.id);
+                  return (
+                    <Link key={lesson.id} href={isUnlocked ? `/dashboard/learn/lesson/${lesson.id}` : '#'} className={!isUnlocked ? 'pointer-events-none' : ''}>
+                      <div className="p-4 rounded-lg border h-full flex items-center gap-4 transition-all hover:bg-accent/50 hover:border-primary/50">
+                        <div className={`p-2 rounded-full ${isCompleted ? 'bg-green-500 text-white' : 'bg-primary/20 text-primary'}`}>
+                           <CheckCircle className={`h-6 w-6 ${!isCompleted && 'opacity-0'}`} />
                         </div>
-                    </div>
-                </div>
-              )}
-            </div>
-          </ScrollArea>
-        </CardContent>
-        <CardFooter>
-          <form onSubmit={handleSendMessage} className="flex w-full items-center space-x-2">
-            <Input
-              id="message"
-              placeholder="Ask a question about climate change..."
-              className="flex-1"
-              autoComplete="off"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              disabled={isLoading}
-            />
-            <Button type="submit" size="icon" disabled={isLoading}>
-              <Send className="h-4 w-4" />
-              <span className="sr-only">Send</span>
-            </Button>
-          </form>
-        </CardFooter>
-      </Card>
+                        <div className="flex-grow">
+                          <p className={`font-semibold ${!isUnlocked ? 'text-muted-foreground' : ''}`}>{lesson.title}</p>
+                          <p className={`text-sm text-muted-foreground`}>{lesson.description}</p>
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
     </div>
   );
 }
