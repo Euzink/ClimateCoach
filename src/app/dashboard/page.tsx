@@ -13,6 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogFooter,
+  DialogClose,
 } from "@/components/ui/dialog";
 import { summarizeNews, type SummarizeNewsOutput } from "@/ai/flows/summarize-news";
 
