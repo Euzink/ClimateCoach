@@ -100,6 +100,30 @@ export const allLessons: Lesson[] = [
         },
     ],
   },
+   {
+    id: 'causes-4',
+    module: 'Causes of Climate Change',
+    title: 'Industrial Agriculture',
+    description: 'How modern food production contributes to greenhouse gas emissions.',
+    content: [
+      'Industrial agriculture is a major driver of climate change, responsible for a significant portion of global greenhouse gas emissions. These emissions come from several key sources within the food system.',
+      'The production of synthetic nitrogen fertilizers is an energy-intensive process that releases CO₂. When these fertilizers are applied to fields, soil microbes convert the nitrogen into nitrous oxide (N₂O), a potent greenhouse gas with a GWP nearly 300 times that of CO₂.',
+      'Livestock, particularly cattle, are a primary source of methane. Through a digestive process called enteric fermentation, cows release large quantities of methane. Their manure also decomposes into methane and nitrous oxide when stored in large lagoons.',
+      'The combination of fertilizer use, livestock emissions, and the energy consumed by farm machinery and food transportation makes the global food system a complex and significant contributor to climate change, highlighting the need for more sustainable farming practices.'
+    ],
+    quiz: [
+      {
+        question: 'What is a major greenhouse gas released from the use of synthetic nitrogen fertilizers?',
+        options: ['Methane (CH₄)', 'Carbon Dioxide (CO₂)', 'Nitrous Oxide (N₂O)', 'Sulfur Hexafluoride (SF₆)'],
+        correctAnswer: 'Nitrous Oxide (N₂O)',
+      },
+      {
+        question: 'What is "enteric fermentation"?',
+        options: ['A process for creating biofuels.', 'The way soil releases carbon.', 'The digestive process in cattle that produces methane.', 'A method for composting food waste.'],
+        correctAnswer: 'The digestive process in cattle that produces methane.',
+      },
+    ],
+  },
   // Module 2: Impacts of Climate Change
   {
     id: 'impacts-1',
@@ -146,6 +170,30 @@ export const allLessons: Lesson[] = [
         question: 'How does ocean acidification primarily affect organisms like coral and shellfish?',
         options: ['It poisons them directly.', 'It makes it harder for them to build their shells and skeletons.', 'It makes the water too warm for them to survive.', 'It reduces the amount of sunlight they receive.'],
         correctAnswer: 'It makes it harder for them to build their shells and skeletons.',
+      }
+    ],
+  },
+  {
+    id: 'impacts-3',
+    module: 'Impacts of Climate Change',
+    title: 'Extreme Weather & Human Health',
+    description: 'The direct link between a warming planet and threats to our well-being.',
+    content: [
+      'Climate change isn\'t just a distant environmental issue; it has direct impacts on human health. One of the most obvious is the increase in frequency and intensity of heatwaves, which can lead to heatstroke and exacerbate cardiovascular and respiratory conditions.',
+      'A warmer atmosphere can hold more moisture, leading to more intense rainfall events and flooding in some areas, while other regions experience prolonged droughts and a higher risk of wildfires. These events displace communities and create food and water shortages.',
+      'Warming temperatures are also expanding the geographic range of disease-carrying insects like mosquitoes and ticks. This is leading to the spread of illnesses like dengue fever, Zika virus, and Lyme disease into new regions that were previously too cold for these vectors to survive.',
+      'Furthermore, air quality is affected. Higher temperatures can increase the formation of ground-level ozone (smog), and wildfire smoke, full of harmful particulate matter, can travel thousands of miles, affecting the respiratory health of millions.'
+    ],
+    quiz: [
+      {
+        question: 'How does a warmer atmosphere lead to more intense rainfall?',
+        options: ['It creates bigger clouds.', 'It can hold more moisture, which is then released in heavier downpours.', 'It causes the oceans to evaporate faster.', 'It weakens the jet stream.'],
+        correctAnswer: 'It can hold more moisture, which is then released in heavier downpours.',
+      },
+      {
+        question: 'How is climate change affecting the spread of diseases like Lyme disease?',
+        options: ['It makes the diseases more deadly.', 'It weakens people\'s immune systems.', 'It allows disease-carrying insects to survive in new, warmer regions.', 'It makes vaccines less effective.'],
+        correctAnswer: 'It allows disease-carrying insects to survive in new, warmer regions.',
       }
     ],
   },
@@ -198,6 +246,30 @@ export const allLessons: Lesson[] = [
       }
     ],
   },
+  {
+    id: 'solutions-3',
+    module: 'Solutions to Climate Change',
+    title: 'Sustainable Food Systems',
+    description: 'Rethinking how we grow, transport, and consume food.',
+    content: [
+      'Solving the climate crisis isn\'t just about energy; it\'s also about food. The global food system accounts for up to a third of all greenhouse gas emissions. Creating sustainable food systems is a critical climate solution.',
+      'This involves shifting agricultural practices towards "regenerative agriculture," which focuses on building soil health. Techniques like cover cropping, composting, and managed grazing can turn farmland from a source of carbon into a carbon sink, sequestering CO₂ in the soil.',
+      'Reducing food waste is another powerful lever. Roughly one-third of all food produced globally is wasted. This waste represents not just lost food, but also wasted energy, water, and land, and when it rots in landfills, it produces methane.',
+      'Dietary shifts also play a role. Producing plant-based foods generally requires far less land and generates significantly fewer emissions than producing meat, especially beef and lamb. Encouraging more plant-rich diets is a key strategy for reducing the environmental footprint of our food choices.'
+    ],
+    quiz: [
+      {
+        question: 'What is a primary goal of "regenerative agriculture"?',
+        options: ['To maximize crop yield at all costs.', 'To use more synthetic fertilizers.', 'To build soil health and sequester carbon.', 'To replace all farms with laboratories.'],
+        correctAnswer: 'To build soil health and sequester carbon.',
+      },
+      {
+        question: 'How does food waste contribute to climate change?',
+        options: ['It makes people hungry.', 'It represents wasted energy, water, and land, and produces methane in landfills.', 'It is expensive for supermarkets to throw away.', 'It doesn\'t contribute to climate change.'],
+        correctAnswer: 'It represents wasted energy, water, and land, and produces methane in landfills.',
+      }
+    ],
+  },
   // Module 4: Climate Policy & Economics
   {
     id: 'policy-1',
@@ -247,6 +319,30 @@ export const allLessons: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'policy-3',
+    module: 'Climate Policy & Economics',
+    title: 'Climate Justice & Equity',
+    description: 'Why the impacts and solutions to climate change are not one-size-fits-all.',
+    content: [
+      'The concept of "climate justice" is a critical part of the climate conversation. It acknowledges that the burdens of climate change—from extreme weather to economic disruption—are not felt equally. The world\'s poorest and most marginalized communities, who have contributed the least to the problem, are often the most vulnerable to its impacts.',
+      'This is linked to the principle of "Common But Differentiated Responsibilities." This principle recognizes that while all countries have a shared responsibility to address climate change, richer, developed nations have a greater historical responsibility for emissions and a greater capacity to act.',
+      'Climate justice also means ensuring that the transition to a green economy is fair and equitable. A "Just Transition" aims to protect workers and communities who depend on fossil fuel industries, providing them with new opportunities, training, and social support as the economy decarbonizes.',
+      'Therefore, effective climate policy must not only reduce emissions but also address these underlying inequalities, ensuring that solutions are inclusive and support those most affected by the climate crisis.'
+    ],
+    quiz: [
+      {
+        question: 'What is the core idea of "climate justice"?',
+        options: ['That all countries should have the exact same emissions targets.', 'That the burdens and solutions to climate change must be fair and equitable.', 'That climate change is a legal issue to be solved in court.', 'That we should prioritize economic growth over climate action.'],
+        correctAnswer: 'That the burdens and solutions to climate change must be fair and equitable.',
+      },
+      {
+        question: 'A "Just Transition" refers to:',
+        options: ['A transition to a new political system.', 'Moving all cities to higher ground.', 'A rapid and chaotic shift to renewable energy.', 'Ensuring the shift to a green economy is fair to workers and communities.'],
+        correctAnswer: 'Ensuring the shift to a green economy is fair to workers and communities.',
+      }
+    ],
+  },
   // Module 5: Climate Adaptation Strategies
   {
     id: 'adaptation-1',
@@ -293,6 +389,30 @@ export const allLessons: Lesson[] = [
         question: 'Why is crop diversification considered an important adaptation strategy?',
         options: ['It makes the farm look nicer.', 'It reduces the risk of total crop failure if a single climate event affects one particular plant.', 'It guarantees higher profits every year.', 'It simplifies the farming process.'],
         correctAnswer: 'It reduces the risk of total crop failure if a single climate event affects one particular plant.',
+      },
+    ],
+  },
+  {
+    id: 'adaptation-3',
+    module: 'Climate Adaptation Strategies',
+    title: 'Personal and Community Resilience',
+    description: 'Building capacity to withstand and recover from climate shocks.',
+    content: [
+      'Adaptation isn\'t just about large-scale infrastructure; it\'s also about building personal and community resilience. This involves social and behavioral changes that help us cope with climate impacts.',
+      'At a personal level, this can mean creating a household emergency plan for events like heatwaves, floods, or wildfires. It also involves being aware of vulnerable neighbors—such as the elderly or those with health conditions—and creating community support networks.',
+      'Community resilience involves creating local systems that can withstand shocks. This includes establishing local food networks like community gardens and farmers\' markets, which are less vulnerable to long-distance supply chain disruptions. Creating neighborhood cooling centers for heatwaves is another example.',
+      'Building social cohesion is a powerful form of resilience. Communities where people know and trust their neighbors are better able to organize, share resources, and recover together after an extreme weather event. Climate adaptation starts at the hyper-local level.'
+    ],
+    quiz: [
+      {
+        question: 'Which of the following is the best example of community resilience?',
+        options: ['Every household buying their own powerful generator.', 'A neighborhood establishing a shared cooling center and a check-in system for vulnerable residents.', 'Waiting for the government to solve all local problems.', 'Ignoring extreme weather warnings.'],
+        correctAnswer: 'A neighborhood establishing a shared cooling center and a check-in system for vulnerable residents.',
+      },
+      {
+        question: 'How does "social cohesion" contribute to climate adaptation?',
+        options: ['It makes no difference.', 'It ensures everyone agrees on politics.', 'It helps communities organize and share resources effectively during and after a crisis.', 'It is only useful for planning parties.'],
+        correctAnswer: 'It helps communities organize and share resources effectively during and after a crisis.',
       },
     ],
   },
