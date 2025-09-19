@@ -138,11 +138,13 @@ export default function LessonPage() {
           </CardHeader>
           <CardContent className="flex-grow overflow-auto pr-4">
             {!showQuiz ? (
-              <div className="space-y-4">
-                  {lesson.content.map((paragraph, index) => (
-                      <p key={index} className="text-base leading-relaxed">{paragraph}</p>
-                  ))}
-              </div>
+              <ScrollArea className="h-full pr-4">
+                  <div className="space-y-4">
+                      {lesson.content.map((paragraph, index) => (
+                          <p key={index} className="text-base leading-relaxed">{paragraph}</p>
+                      ))}
+                  </div>
+              </ScrollArea>
             ) : (
                 <div className="space-y-6">
                     <h3 className="text-xl font-semibold">{`Quiz: Question ${currentQuizQuestion + 1} of ${lesson.quiz.length}`}</h3>
@@ -195,7 +197,7 @@ export default function LessonPage() {
               <Bot /> AI Tutor
             </CardTitle>
           </CardHeader>
-          <CardContent className="flex-grow overflow-hidden">
+          <CardContent className="flex-grow overflow-auto">
             <ScrollArea className="h-full pr-4" ref={scrollAreaRef}>
               <div className="space-y-6">
                 {messages.map((message) => (
